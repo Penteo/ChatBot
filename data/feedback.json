@@ -1,0 +1,8 @@
+[
+  {
+    "userMessage": "Explica la diferencia entre sobrecarga y sobrescritura de métodos.",
+    "intent": "poo.sobrecarga",
+    "rating": "positive",
+    "timestamp": "2026-04-22T15:10:08.367Z"
+  }
+]

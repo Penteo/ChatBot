@@ -1,0 +1,146 @@
+[
+  {
+    "userMessage": "Explica la diferencia entre sobrecarga y sobrescritura de métodos.",
+    "botResponse": "Son dos mecanismos distintos del polimorfismo:\n\n| | **Sobrecarga** | **Sobrescritura** |\n|---|---|---|\n| **Dónde** | Misma clase | Clase hija |\n| **Parámetros** | Diferentes | Iguales |\n| **Palabra clave** | – | @Override |\n\n```java\nclass Calculadora {\n    int sumar(int a, int b) { return a + b; }\n    double sumar(double a, double b) { return a + b; } // Sobrecarga\n}\nclass Gato extends Animal {\n    @Override\n    void sonido() { System.out.println(\"Miau\"); } // Sobrescritura\n}\n```",
+    "source": "nlp",
+    "intent": "poo.sobrecarga",
+    "confidence": 0.9491929302901806,
+    "timestamp": "2026-04-22T15:04:17.309Z"
+  },
+  {
+    "userMessage": "Hoa",
+    "botResponse": "No pude procesar tu pregunta en este momento. Por favor, intenta de nuevo o pregunta sobre **encapsulación, herencia, polimorfismo o abstracción**.",
+    "source": "error",
+    "intent": "None",
+    "confidence": 1,
+    "timestamp": "2026-04-22T15:05:10.441Z"
+  },
+  {
+    "userMessage": "Hola",
+    "botResponse": "¡Hola! 👋 Soy el **Asistente POO de TechSolutions**. Estoy aquí para ayudarte con todos los conceptos de **Programación Orientada a Objetos**.\n\nPuedes preguntarme sobre:\n- 🔐 Encapsulación, 🧬 Herencia, 🎭 Polimorfismo, 🎨 Abstracción\n- 📦 Clases y Objetos\n- 🔌 Interfaces y clases abstractas\n- 🔄 Sobrecarga vs Sobrescritura\n\n¿Por dónde empezamos?",
+    "source": "nlp",
+    "intent": "saludo",
+    "confidence": 1,
+    "timestamp": "2026-04-22T15:05:12.024Z"
+  },
+  {
+    "userMessage": "¿Cómo estás?",
+    "botResponse": "¡Hola! 👋 Soy el **Asistente POO de TechSolutions**. Estoy aquí para ayudarte con todos los conceptos de **Programación Orientada a Objetos**.\n\nPuedes preguntarme sobre:\n- 🔐 Encapsulación, 🧬 Herencia, 🎭 Polimorfismo, 🎨 Abstracción\n- 📦 Clases y Objetos\n- 🔌 Interfaces y clases abstractas\n- 🔄 Sobrecarga vs Sobrescritura\n\n¿Por dónde empezamos?",
+    "source": "nlp",
+    "intent": "saludo",
+    "confidence": 1,
+    "timestamp": "2026-04-22T15:05:25.361Z"
+  },
+  {
+    "userMessage": "Como estas",
+    "botResponse": "¡Hola! 👋 Soy el **Asistente POO de TechSolutions**. Estoy aquí para ayudarte con todos los conceptos de **Programación Orientada a Objetos**.\n\nPuedes preguntarme sobre:\n- 🔐 Encapsulación, 🧬 Herencia, 🎭 Polimorfismo, 🎨 Abstracción\n- 📦 Clases y Objetos\n- 🔌 Interfaces y clases abstractas\n- 🔄 Sobrecarga vs Sobrescritura\n\n¿Por dónde empezamos?",
+    "source": "nlp",
+    "intent": "saludo",
+    "confidence": 1,
+    "timestamp": "2026-04-22T15:05:29.369Z"
+  },
+  {
+    "userMessage": "e",
+    "botResponse": "La **herencia** permite que una clase **herede propiedades y métodos** de otra, favoreciendo la reutilización del código.\n\n```java\nclass Animal {\n    String nombre;\n    void comer() { System.out.println(nombre + \" está comiendo\"); }\n}\n\nclass Perro extends Animal {\n    void ladrar() { System.out.println(\"¡Guau!\"); }\n}\n\nPerro perro = new Perro();\nperro.nombre = \"Rex\";\nperro.comer();  // Heredado\nperro.ladrar(); // Propio\n```\n\nEn Java se usa **extends** para establecer la herencia.",
+    "source": "nlp",
+    "intent": "poo.herencia",
+    "confidence": 0.7059327286259819,
+    "timestamp": "2026-04-22T15:05:36.550Z"
+  },
+  {
+    "userMessage": "¿Qué es la abstracción y cómo se implementa en la POO?",
+    "botResponse": "La **abstracción** consiste en **ocultar los detalles de implementación** y mostrar solo las características esenciales.\n\n```java\nabstract class Vehiculo {\n    String marca;\n    abstract void mover();       // Sin implementación\n    void apagar() { System.out.println(\"Apagado\"); }\n}\n\nclass Carro extends Vehiculo {\n    @Override\n    void mover() { System.out.println(\"Rueda\"); }\n}\n```\n\nLas clases **abstractas no se pueden instanciar directamente**; sirven como contratos para las subclases.",
+    "source": "nlp",
+    "intent": "poo.abstraccion",
+    "confidence": 0.9803087310168533,
+    "timestamp": "2026-04-22T15:07:50.451Z"
+  },
+  {
+    "userMessage": "¿Qué son las interfaces en POO y cuál es su propósito?",
+    "botResponse": "Una **interfaz** define un **contrato de métodos** que una clase debe implementar.\n\n```java\ninterface Volador {\n    void volar();\n    default void aterrizar() { System.out.println(\"Aterrizando...\"); }\n}\n\nclass Pato implements Volador {\n    @Override\n    public void volar() { System.out.println(\"El pato vuela\"); }\n}\n```\n\n**Diferencia clave:** una clase puede heredar de **una sola** clase, pero implementar **múltiples** interfaces.",
+    "source": "nlp",
+    "intent": "poo.interfaces",
+    "confidence": 0.8548788378790941,
+    "timestamp": "2026-04-22T15:07:56.478Z"
+  },
+  {
+    "userMessage": "Explica la diferencia entre sobrecarga y sobrescritura de métodos.",
+    "botResponse": "Son dos mecanismos distintos del polimorfismo:\n\n| | **Sobrecarga** | **Sobrescritura** |\n|---|---|---|\n| **Dónde** | Misma clase | Clase hija |\n| **Parámetros** | Diferentes | Iguales |\n| **Palabra clave** | – | @Override |\n\n```java\nclass Calculadora {\n    int sumar(int a, int b) { return a + b; }\n    double sumar(double a, double b) { return a + b; } // Sobrecarga\n}\nclass Gato extends Animal {\n    @Override\n    void sonido() { System.out.println(\"Miau\"); } // Sobrescritura\n}\n```",
+    "source": "nlp",
+    "intent": "poo.sobrecarga",
+    "confidence": 0.9491929302901806,
+    "timestamp": "2026-04-22T15:07:58.287Z"
+  },
+  {
+    "userMessage": "¿Qué es la herencia en POO y cómo se utiliza?",
+    "botResponse": "La **herencia** permite que una clase **herede propiedades y métodos** de otra, favoreciendo la reutilización del código.\n\n```java\nclass Animal {\n    String nombre;\n    void comer() { System.out.println(nombre + \" está comiendo\"); }\n}\n\nclass Perro extends Animal {\n    void ladrar() { System.out.println(\"¡Guau!\"); }\n}\n\nPerro perro = new Perro();\nperro.nombre = \"Rex\";\nperro.comer();  // Heredado\nperro.ladrar(); // Propio\n```\n\nEn Java se usa **extends** para establecer la herencia.",
+    "source": "nlp",
+    "intent": "poo.herencia",
+    "confidence": 0.9992930318563129,
+    "timestamp": "2026-04-22T15:07:59.438Z"
+  },
+  {
+    "userMessage": "Explica el concepto de encapsulación en POO con un ejemplo en JavaScript.",
+    "botResponse": "La **encapsulación** consiste en ocultar los detalles internos y exponer solo lo necesario mediante **métodos públicos**.\n\n```java\nclass CuentaBancaria {\n    private double saldo; // Atributo privado\n\n    public double getSaldo() { return saldo; }\n\n    public void setSaldo(double monto) {\n        if (monto >= 0) this.saldo = monto;\n    }\n}\n```\n\nLos métodos **getter** y **setter** son el mecanismo más común para implementar encapsulación.",
+    "source": "nlp",
+    "intent": "poo.encapsulacion",
+    "confidence": 0.9978554878089504,
+    "timestamp": "2026-04-22T15:08:01.846Z"
+  },
+  {
+    "userMessage": "¿Cuál es la diferencia entre una clase y un objeto en POO?",
+    "botResponse": "**Clase** y **Objeto** son conceptos fundamentales pero distintos:\n\n| Concepto | Definición | Analogía |\n|---|---|---|\n| **Clase** | Plantilla o molde que define atributos y métodos | El plano de una casa |\n| **Objeto** | Instancia concreta de una clase | Una casa construida |\n\n```java\n// Clase: define la estructura\nclass Coche {\n    String marca;\n    int velocidad;\n    void acelerar() { velocidad += 10; }\n}\n// Objetos: instancias concretas\nCoche miCoche = new Coche();\nCoche otroCoche = new Coche();\n```\n\nCada objeto tiene su **propio estado** pero comparte la **estructura** de la clase.",
+    "source": "nlp",
+    "intent": "poo.clase_objeto",
+    "confidence": 0.9579048781444115,
+    "timestamp": "2026-04-22T15:08:02.362Z"
+  },
+  {
+    "userMessage": "¿Qué es la programación orientada a objetos y cuáles son sus principios fundamentales?",
+    "botResponse": "**La Programación Orientada a Objetos (POO)** es un paradigma de programación basado en la concepción de **objetos**, que son instancias de **clases**.\n\nLos **cuatro principios fundamentales** de la POO son:\n\n- 🔐 **Encapsulación** – Ocultar los detalles internos y exponer solo lo necesario\n- 🧬 **Herencia** – Reutilizar código mediante jerarquías de clases\n- 🎭 **Polimorfismo** – Un mismo método con comportamientos distintos según el objeto\n- 🎨 **Abstracción** – Modelar solo las características esenciales de un objeto\n\nEstos principios permiten crear código modular, reutilizable y fácil de mantener.",
+    "source": "nlp",
+    "intent": "poo.definicion",
+    "confidence": 0.9841707876622019,
+    "timestamp": "2026-04-22T15:08:03.565Z"
+  },
+  {
+    "userMessage": "Explica la diferencia entre sobrecarga y sobrescritura de métodos.",
+    "botResponse": "Son dos mecanismos distintos del polimorfismo:\n\n| | **Sobrecarga** | **Sobrescritura** |\n|---|---|---|\n| **Dónde** | Misma clase | Clase hija |\n| **Parámetros** | Diferentes | Iguales |\n| **Palabra clave** | – | @Override |\n\n```java\nclass Calculadora {\n    int sumar(int a, int b) { return a + b; }\n    double sumar(double a, double b) { return a + b; } // Sobrecarga\n}\nclass Gato extends Animal {\n    @Override\n    void sonido() { System.out.println(\"Miau\"); } // Sobrescritura\n}\n```",
+    "source": "nlp",
+    "intent": "poo.sobrecarga",
+    "confidence": 0.9491929302901806,
+    "timestamp": "2026-04-22T15:08:45.859Z"
+  },
+  {
+    "userMessage": "¿Qué es la herencia en POO y cómo se utiliza?",
+    "botResponse": "La **herencia** permite que una clase **herede propiedades y métodos** de otra, favoreciendo la reutilización del código.\n\n```java\nclass Animal {\n    String nombre;\n    void comer() { System.out.println(nombre + \" está comiendo\"); }\n}\n\nclass Perro extends Animal {\n    void ladrar() { System.out.println(\"¡Guau!\"); }\n}\n\nPerro perro = new Perro();\nperro.nombre = \"Rex\";\nperro.comer();  // Heredado\nperro.ladrar(); // Propio\n```\n\nEn Java se usa **extends** para establecer la herencia.",
+    "source": "nlp",
+    "intent": "poo.herencia",
+    "confidence": 0.9999942512712597,
+    "timestamp": "2026-04-22T15:18:46.766Z"
+  },
+  {
+    "userMessage": "¿Qué es la abstracción y cómo se implementa en la POO?",
+    "botResponse": "La **abstracción** consiste en **ocultar los detalles de implementación** y mostrar solo las características esenciales.\n\n```java\nabstract class Vehiculo {\n    String marca;\n    abstract void mover();       // Sin implementación\n    void apagar() { System.out.println(\"Apagado\"); }\n}\n\nclass Carro extends Vehiculo {\n    @Override\n    void mover() { System.out.println(\"Rueda\"); }\n}\n```\n\nLas clases **abstractas no se pueden instanciar directamente**; sirven como contratos para las subclases.",
+    "source": "nlp",
+    "intent": "poo.abstraccion",
+    "confidence": 0.9801894895967669,
+    "timestamp": "2026-04-22T15:18:48.051Z"
+  },
+  {
+    "userMessage": "¿Qué es la programación orientada a objetos y cuáles son sus principios fundamentales?",
+    "botResponse": "**La Programación Orientada a Objetos (POO)** es un paradigma de programación basado en la concepción de **objetos**, que son instancias de **clases**.\n\nLos **cuatro principios fundamentales** de la POO son:\n\n- 🔐 **Encapsulación** – Ocultar los detalles internos y exponer solo lo necesario\n- 🧬 **Herencia** – Reutilizar código mediante jerarquías de clases\n- 🎭 **Polimorfismo** – Un mismo método con comportamientos distintos según el objeto\n- 🎨 **Abstracción** – Modelar solo las características esenciales de un objeto\n\nEstos principios permiten crear código modular, reutilizable y fácil de mantener.",
+    "source": "nlp",
+    "intent": "poo.definicion",
+    "confidence": 0.9841931756231045,
+    "timestamp": "2026-04-22T15:18:50.548Z"
+  },
+  {
+    "userMessage": "Hola",
+    "botResponse": "¡Hola! 👋 Soy el **Asistente POO de TechSolutions**. Estoy aquí para ayudarte con todos los conceptos de **Programación Orientada a Objetos**.\n\nPuedes preguntarme sobre:\n- 🔐 Encapsulación, 🧬 Herencia, 🎭 Polimorfismo, 🎨 Abstracción\n- 📦 Clases y Objetos\n- 🔌 Interfaces y clases abstractas\n- 🔄 Sobrecarga vs Sobrescritura\n\n¿Por dónde empezamos?",
+    "source": "nlp",
+    "intent": "saludo",
+    "confidence": 1,
+    "timestamp": "2026-04-22T15:18:54.628Z"
+  }
+]

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!--
+    ============================================================
+    TechSolutions – Asistente POO Inteligente v2.0
+    Caso de Estudio: Programación III – UDI
+    Autor: John William Ruiz Zapata
+    ============================================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechSolutions · Asistente POO</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) + JetBrains Mono (código) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       BARRA LATERAL
+  ══════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" role="complementary" aria-label="Panel lateral">
+
+    <div class="sidebar__brand">
+      <div class="brand__logo" aria-hidden="true">
+        <span class="logo-icon">TS</span>
+      </div>
+      <div class="brand__text">
+        <span class="brand__name">TechSolutions</span>
+        <span class="brand__tagline">Asistente Inteligente POO</span>
+      </div>
+    </div>
+
+    <hr class="sidebar__divider" />
+
+    <!-- Preguntas rápidas -->
+    <nav class="sidebar__suggestions" aria-label="Preguntas sugeridas">
+      <p class="suggestions__title">💡 Preguntas frecuentes</p>
+      <ul class="suggestions__list" id="suggestionslist">
+        <li><button class="suggestion-btn" data-question="¿Qué es la programación orientada a objetos y cuáles son sus principios fundamentales?">🔹 ¿Qué es la POO?</button></li>
+        <li><button class="suggestion-btn" data-question="¿Cuál es la diferencia entre una clase y un objeto en POO?">🔹 Clase vs Objeto</button></li>
+        <li><button class="suggestion-btn" data-question="Explica el concepto de encapsulación en POO con un ejemplo en JavaScript.">🔹 Encapsulación</button></li>
+        <li><button class="suggestion-btn" data-question="¿Qué es la herencia en POO y cómo se utiliza?">🔹 Herencia</button></li>
+        <li><button class="suggestion-btn" data-question="¿Qué es el polimorfismo y cómo se implementa en POO?">🔹 Polimorfismo</button></li>
+        <li><button class="suggestion-btn" data-question="Explica la diferencia entre sobrecarga y sobrescritura de métodos.">🔹 Sobrecarga vs Sobrescritura</button></li>
+        <li><button class="suggestion-btn" data-question="¿Qué es la abstracción y cómo se implementa en la POO?">🔹 Abstracción</button></li>
+        <li><button class="suggestion-btn" data-question="¿Qué son las interfaces en POO y cuál es su propósito?">🔹 Interfaces</button></li>
+      </ul>
+    </nav>
+
+    <hr class="sidebar__divider" />
+
+    <div class="sidebar__controls">
+      <button class="btn-clear" id="btnClear" aria-label="Limpiar conversación">
+        <span class="btn-clear__icon" aria-hidden="true">🗑️</span>
+        Limpiar chat
+      </button>
+
+      <!-- Indicador de estado del backend -->
+      <div class="api-status" id="apiStatus" role="status" aria-live="polite">
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        <span class="status-label" id="statusLabel">Conectando…</span>
+      </div>
+    </div>
+
+    <!-- Panel de estadísticas de aprendizaje -->
+    <div class="stats-panel" id="statsPanel">
+      <p class="stats-title">📊 Aprendizaje del Sistema</p>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="statConversations">–</span>
+          <span class="stat-label">Conversaciones</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statPositive">–</span>
+          <span class="stat-label">👍 Positivos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statNlp">–</span>
+          <span class="stat-label">NLP Local</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statClaude">–</span>
+          <span class="stat-label">Claude AI</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sidebar__footer">
+      <p>Programación III · UDI</p>
+      <p>Caso de Estudio · 2025</p>
+    </footer>
+  </aside>
+
+  <!-- ══════════════════════════════════════════════
+       ÁREA PRINCIPAL
+  ══════════════════════════════════════════════ -->
+  <main class="chat-container" role="main">
+
+    <header class="chat-header">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú lateral" aria-expanded="false" aria-controls="sidebar">
+        <span class="hamburger" aria-hidden="true"></span>
+        <span class="hamburger" aria-hidden="true"></span>
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+
+      <div class="chat-header__agent">
+        <div class="agent-avatar" aria-hidden="true"><span>🤖</span></div>
+        <div class="agent-info">
+          <span class="agent-name">Asistente POO</span>
+          <span class="agent-status" id="agentStatus">Iniciando…</span>
+        </div>
+      </div>
+
+      <div class="chat-header__model" aria-label="Modelo de IA">
+        <span class="model-badge" id="modelBadge">NLP.js + Claude</span>
+      </div>
+    </header>
+
+    <!-- Área de mensajes -->
+    <section
+      class="messages-area"
+      id="messagesArea"
+      role="log"
+      aria-label="Historial de conversación"
+      aria-live="polite"
+    >
+      <!-- Los mensajes se inyectan dinámicamente desde script.js -->
+    </section>
+
+    <!-- Panel de entrada -->
+    <div class="input-panel" role="form" aria-label="Enviar mensaje">
+      <div class="input-toolbar">
+        <span class="char-counter" id="charCounter" aria-live="polite">0 / 1000</span>
+        <span class="typing-hint" id="typingHint" aria-hidden="true" hidden>
+          <span class="dot-pulse"></span>
+          El asistente está procesando…
+        </span>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="userInput" class="visually-hidden">Escribe tu pregunta sobre POO</label>
+        <textarea
+          id="userInput"
+          class="input-field"
+          placeholder="Escribe tu pregunta sobre Programación Orientada a Objetos…"
+          rows="1"
+          maxlength="1000"
+          aria-label="Campo de texto para tu pregunta"
+          aria-describedby="charCounter"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" aria-label="Enviar mensaje" disabled>
+          <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="input-disclaimer">
+        Asistente especializado en POO · TechSolutions · UDI 2025 · Backend Node.js + Express + NLP.js
+      </p>
+    </div>
+  </main>
+
+  <!-- Overlay móvil -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
